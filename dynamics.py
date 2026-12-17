@@ -25,8 +25,8 @@ def compile_world():
 
 class Dynamics:
     """Control order: FL FR RL RR x hip thigh calf, then wheels."""
-    def __init__(self, profile='B', dt=.00125):
-        self.model = m = mj.MjModel.from_xml_path(str(ROOT/'flat/benchmark.xml'))
+    def __init__(self, profile='B', dt=.00125, xml=ROOT/'flat/benchmark.xml'):
+        self.model = m = mj.MjModel.from_xml_path(str(xml))
         if profile not in ('B','C') or dt not in (.00125,.0025,.005):
             raise ValueError((profile,dt))
         m.opt.timestep = dt
