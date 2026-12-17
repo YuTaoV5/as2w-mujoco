@@ -1,0 +1,3165 @@
+{
+ "schema": "as2w-official-mjlab-config/v1",
+ "generated_at": "2026-12-16",
+ "package": {
+  "name": "as2w-official-mjlab-20261216",
+  "archive": "dist/as2w-official-mjlab-20261216.tar.gz",
+  "repo": "https://github.com/YuTaoV5/as2w-fsm",
+  "baseline_commit": "fe16cae"
+ },
+ "source": {
+  "project": "AnyMotion",
+  "robot": "as2w",
+  "tag": "v0.1.0",
+  "commit": "5c5a24ddf89998cc13be3d249146c6f9efbb98b3",
+  "release_assets": [
+   "web/policy.onnx",
+   "to_trajectories.tar.gz (104 reference npz -> reference/*.bin)",
+   "policy_spec.json / scene.mjb / scene.xml",
+   "best.pt"
+  ],
+  "policy_onnx_sha256": "6dd593acf9028d9e390d266f5d801d7cc5ccddc3a5dd65d886efa930fe4390a5",
+  "best_pt_sha256": "54b1a48d4c0f4cfd089890fe2c9403bfd0ee779cfdb29e308d4782b9d64f09e1",
+  "official_mujoco_version": "3.11.0",
+  "official_strict_success": "|drot| < 30.0 deg, ori_end < 30.0 deg, z_max < 0.0874 m, xy_end < 0.3500 m",
+  "note": "No official source code is redistributed here; the runtime contract is re-implemented from the Release assets (policy.onnx, reference/*.bin, policy_spec.json, scene.xml) in tools/anymotion_core.py and cross-checked against the official CPU eval (eval/anymotion/official_*.json)."
+ },
+ "robot": {
+  "model": "official mjlab AS2-W (names robot/*, base_link + JT128 + 4 legs)",
+  "root_body": "robot/base_link",
+  "root_joint": "robot/root",
+  "total_mass_kg": 26.0,
+  "bodies": [
+   {
+    "name": "robot/base_link",
+    "mass": 10.08,
+    "com_inertial": [
+     0.035002,
+     -0.0007562,
+     0.017521
+    ],
+    "inertial_quat": [
+     0.00651259,
+     0.621077,
+     0.00666214,
+     0.783694
+    ],
+    "diaginertia": [
+     0.156409,
+     0.138215,
+     0.044874
+    ]
+   },
+   {
+    "name": "robot/FL_hip",
+    "mass": 0.75,
+    "com_inertial": [
+     -0.0046547,
+     -0.0088505,
+     3.4235e-05
+    ],
+    "inertial_quat": [
+     0.554796,
+     0.563104,
+     0.425579,
+     0.440452
+    ],
+    "diaginertia": [
+     0.000628525,
+     0.000593822,
+     0.000482703
+    ]
+   },
+   {
+    "name": "robot/FL_thigh",
+    "mass": 1.41,
+    "com_inertial": [
+     -0.0060187,
+     -0.02408,
+     -0.037399
+    ],
+    "inertial_quat": [
+     0.987996,
+     0.129348,
+     0.0616634,
+     0.0577063
+    ],
+    "diaginertia": [
+     0.00692733,
+     0.00643541,
+     0.00136751
+    ]
+   },
+   {
+    "name": "robot/FL_calf",
+    "mass": 1.1,
+    "com_inertial": [
+     0.0015109,
+     0.0022187,
+     -0.16915
+    ],
+    "inertial_quat": [
+     0.728681,
+     0.00543526,
+     -0.00506219,
+     0.684813
+    ],
+    "diaginertia": [
+     0.0067683,
+     0.00670586,
+     0.000610281
+    ]
+   },
+   {
+    "name": "robot/FL_foot",
+    "mass": 0.595,
+    "com_inertial": [
+     0.0,
+     0.053412,
+     0.0
+    ],
+    "inertial_quat": [
+     0.707107,
+     0.0,
+     0.0,
+     0.707107
+    ],
+    "diaginertia": [
+     0.0025769,
+     0.0014579,
+     0.0014579
+    ]
+   },
+   {
+    "name": "robot/FR_hip",
+    "mass": 0.75,
+    "com_inertial": [
+     -0.0046547,
+     0.0088505,
+     3.4234e-05
+    ],
+    "inertial_quat": [
+     0.44047,
+     0.425595,
+     0.563092,
+     0.554781
+    ],
+    "diaginertia": [
+     0.00062852,
+     0.000593822,
+     0.000482708
+    ]
+   },
+   {
+    "name": "robot/FR_thigh",
+    "mass": 1.41,
+    "com_inertial": [
+     -0.0060187,
+     0.02408,
+     -0.037399
+    ],
+    "inertial_quat": [
+     0.987997,
+     -0.129346,
+     0.0616623,
+     -0.0577067
+    ],
+    "diaginertia": [
+     0.00692749,
+     0.00643557,
+     0.00136751
+    ]
+   },
+   {
+    "name": "robot/FR_calf",
+    "mass": 1.1,
+    "com_inertial": [
+     0.0015111,
+     -0.0022187,
+     -0.16915
+    ],
+    "inertial_quat": [
+     0.684754,
+     -0.00506199,
+     0.00543356,
+     0.728737
+    ],
+    "diaginertia": [
+     0.0067681,
+     0.00670566,
+     0.000610292
+    ]
+   },
+   {
+    "name": "robot/FR_foot",
+    "mass": 0.595,
+    "com_inertial": [
+     0.0,
+     -0.053412,
+     0.0
+    ],
+    "inertial_quat": [
+     0.707107,
+     0.0,
+     0.0,
+     0.707107
+    ],
+    "diaginertia": [
+     0.0025769,
+     0.0014579,
+     0.0014579
+    ]
+   },
+   {
+    "name": "robot/RL_hip",
+    "mass": 0.75,
+    "com_inertial": [
+     0.0046637,
+     -0.0088505,
+     -3.8901e-05
+    ],
+    "inertial_quat": [
+     0.43915,
+     0.426136,
+     0.562712,
+     0.555797
+    ],
+    "diaginertia": [
+     0.000628556,
+     0.000593767,
+     0.000482587
+    ]
+   },
+   {
+    "name": "robot/RL_thigh",
+    "mass": 1.41,
+    "com_inertial": [
+     -0.0068767,
+     -0.022228,
+     -0.039019
+    ],
+    "inertial_quat": [
+     0.990443,
+     0.118949,
+     0.0612547,
+     0.0335053
+    ],
+    "diaginertia": [
+     0.00701594,
+     0.00654792,
+     0.00134124
+    ]
+   },
+   {
+    "name": "robot/RL_calf",
+    "mass": 1.1,
+    "com_inertial": [
+     0.0010538,
+     0.0023186,
+     -0.18449
+    ],
+    "inertial_quat": [
+     0.71269,
+     0.00663724,
+     -0.00351246,
+     0.701439
+    ],
+    "diaginertia": [
+     0.00506087,
+     0.00490464,
+     0.000544755
+    ]
+   },
+   {
+    "name": "robot/RL_foot",
+    "mass": 0.595,
+    "com_inertial": [
+     0.0,
+     0.053412,
+     0.0
+    ],
+    "inertial_quat": [
+     0.707107,
+     0.0,
+     0.0,
+     0.707107
+    ],
+    "diaginertia": [
+     0.0025769,
+     0.0014579,
+     0.0014579
+    ]
+   },
+   {
+    "name": "robot/RR_hip",
+    "mass": 0.75,
+    "com_inertial": [
+     0.0046637,
+     0.0088505,
+     -3.89e-05
+    ],
+    "inertial_quat": [
+     0.555801,
+     0.562716,
+     0.426131,
+     0.439145
+    ],
+    "diaginertia": [
+     0.000628556,
+     0.000593767,
+     0.000482597
+    ]
+   },
+   {
+    "name": "robot/RR_thigh",
+    "mass": 1.41,
+    "com_inertial": [
+     -0.0068763,
+     0.022228,
+     -0.039019
+    ],
+    "inertial_quat": [
+     0.990443,
+     -0.118946,
+     0.0612538,
+     -0.0335072
+    ],
+    "diaginertia": [
+     0.00701605,
+     0.00654802,
+     0.00134121
+    ]
+   },
+   {
+    "name": "robot/RR_calf",
+    "mass": 1.1,
+    "com_inertial": [
+     0.001054,
+     -0.0023186,
+     -0.18449
+    ],
+    "inertial_quat": [
+     0.701416,
+     -0.00351313,
+     0.00663671,
+     0.712712
+    ],
+    "diaginertia": [
+     0.00506077,
+     0.00490454,
+     0.000544755
+    ]
+   },
+   {
+    "name": "robot/RR_foot",
+    "mass": 0.595,
+    "com_inertial": [
+     0.0,
+     -0.053412,
+     0.0
+    ],
+    "inertial_quat": [
+     0.707107,
+     0.0,
+     0.0,
+     0.707107
+    ],
+    "diaginertia": [
+     0.0025769,
+     0.0014579,
+     0.0014579
+    ]
+   },
+   {
+    "name": "robot/JT128",
+    "mass": 0.5,
+    "com_inertial": [
+     0.0011355,
+     0.00042838,
+     -0.015107
+    ],
+    "inertial_quat": [
+     0.705442,
+     0.156256,
+     -0.253066,
+     0.643345
+    ],
+    "diaginertia": [
+     0.000549225,
+     0.000533334,
+     0.000522051
+    ]
+   }
+  ],
+  "joints": [
+   {
+    "name": "robot/root",
+    "type": "free",
+    "axis": null,
+    "range": null,
+    "armature": 0.0,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/base_link"
+   },
+   {
+    "name": "robot/FL_hip_joint",
+    "type": "hinge",
+    "axis": "1 0 0",
+    "range": [
+     -0.785,
+     0.785
+    ],
+    "armature": 0.026,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/FL_hip"
+   },
+   {
+    "name": "robot/FL_thigh_joint",
+    "type": "hinge",
+    "axis": "0 1 0",
+    "range": [
+     -2.0,
+     3.492
+    ],
+    "armature": 0.026,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/FL_thigh"
+   },
+   {
+    "name": "robot/FL_calf_joint",
+    "type": "hinge",
+    "axis": "0 1 0",
+    "range": [
+     -2.7677,
+     -0.8133
+    ],
+    "armature": 0.038,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/FL_calf"
+   },
+   {
+    "name": "robot/FL_foot_joint",
+    "type": "hinge",
+    "axis": "0 1 0",
+    "range": null,
+    "armature": 0.0,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/FL_foot"
+   },
+   {
+    "name": "robot/FR_hip_joint",
+    "type": "hinge",
+    "axis": "1 0 0",
+    "range": [
+     -0.785,
+     0.785
+    ],
+    "armature": 0.026,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/FR_hip"
+   },
+   {
+    "name": "robot/FR_thigh_joint",
+    "type": "hinge",
+    "axis": "0 1 0",
+    "range": [
+     -2.0,
+     3.492
+    ],
+    "armature": 0.026,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/FR_thigh"
+   },
+   {
+    "name": "robot/FR_calf_joint",
+    "type": "hinge",
+    "axis": "0 1 0",
+    "range": [
+     -2.7677,
+     -0.8133
+    ],
+    "armature": 0.038,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/FR_calf"
+   },
+   {
+    "name": "robot/FR_foot_joint",
+    "type": "hinge",
+    "axis": "0 1 0",
+    "range": null,
+    "armature": 0.0,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/FR_foot"
+   },
+   {
+    "name": "robot/RL_hip_joint",
+    "type": "hinge",
+    "axis": "1 0 0",
+    "range": [
+     -0.785,
+     0.785
+    ],
+    "armature": 0.026,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/RL_hip"
+   },
+   {
+    "name": "robot/RL_thigh_joint",
+    "type": "hinge",
+    "axis": "0 1 0",
+    "range": [
+     -1.3,
+     4.19
+    ],
+    "armature": 0.026,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/RL_thigh"
+   },
+   {
+    "name": "robot/RL_calf_joint",
+    "type": "hinge",
+    "axis": "0 1 0",
+    "range": [
+     -2.7677,
+     -0.8133
+    ],
+    "armature": 0.038,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/RL_calf"
+   },
+   {
+    "name": "robot/RL_foot_joint",
+    "type": "hinge",
+    "axis": "0 1 0",
+    "range": null,
+    "armature": 0.0,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/RL_foot"
+   },
+   {
+    "name": "robot/RR_hip_joint",
+    "type": "hinge",
+    "axis": "1 0 0",
+    "range": [
+     -0.785,
+     0.785
+    ],
+    "armature": 0.026,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/RR_hip"
+   },
+   {
+    "name": "robot/RR_thigh_joint",
+    "type": "hinge",
+    "axis": "0 1 0",
+    "range": [
+     -1.3,
+     4.19
+    ],
+    "armature": 0.026,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/RR_thigh"
+   },
+   {
+    "name": "robot/RR_calf_joint",
+    "type": "hinge",
+    "axis": "0 1 0",
+    "range": [
+     -2.7677,
+     -0.8133
+    ],
+    "armature": 0.038,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/RR_calf"
+   },
+   {
+    "name": "robot/RR_foot_joint",
+    "type": "hinge",
+    "axis": "0 1 0",
+    "range": null,
+    "armature": 0.0,
+    "damping": 0.0,
+    "frictionloss": 0.0,
+    "body": "robot/RR_foot"
+   }
+  ],
+  "armature": {
+   "robot/FL_hip_joint": 0.026,
+   "robot/FL_thigh_joint": 0.026,
+   "robot/FL_calf_joint": 0.038,
+   "robot/FR_hip_joint": 0.026,
+   "robot/FR_thigh_joint": 0.026,
+   "robot/FR_calf_joint": 0.038,
+   "robot/RL_hip_joint": 0.026,
+   "robot/RL_thigh_joint": 0.026,
+   "robot/RL_calf_joint": 0.038,
+   "robot/RR_hip_joint": 0.026,
+   "robot/RR_thigh_joint": 0.026,
+   "robot/RR_calf_joint": 0.038
+  },
+  "default_pose": {
+   "default_q": [
+    0.0,
+    0.9,
+    -1.8,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0
+   ],
+   "init_state_qpos": [
+    0.0,
+    0.0,
+    0.358659,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0
+   ],
+   "init_state_ctrl": [
+    0.0,
+    0.9,
+    -1.8,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0
+   ],
+   "init_state_note": "base z=0.358659; reference frame-0 root z ranges 0.349-0.56 depending on clip"
+  },
+  "collision": {
+   "count": 31,
+   "condim": 6,
+   "solref": [
+    0.01,
+    1.0
+   ],
+   "geoms": [
+    {
+     "name": "robot/base1_collision",
+     "body": "robot/base_link",
+     "type": "box",
+     "size": "0.1 0.112 0.07",
+     "pos": "0 0 0.006",
+     "quat": null,
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/base2_collision",
+     "body": "robot/base_link",
+     "type": "sphere",
+     "size": "0.043",
+     "pos": "0.283 0 0.078",
+     "quat": null,
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/base3_collision",
+     "body": "robot/base_link",
+     "type": "cylinder",
+     "size": "0.045 0.03",
+     "pos": "0.23 0 0.085",
+     "quat": "0.667463 0 0.744643 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FL_thigh1_collision",
+     "body": "robot/FL_thigh",
+     "type": "cylinder",
+     "size": "0.04 0.05",
+     "pos": "0 -0.03 0",
+     "quat": "0.707035 0.707179 0 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FL_thigh2_collision",
+     "body": "robot/FL_thigh",
+     "type": "box",
+     "size": "0.0225 0.015 0.07",
+     "pos": "-0.02 0 -0.09",
+     "quat": "0.99875 0 0.0499792 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FL_thigh3_collision",
+     "body": "robot/FL_thigh",
+     "type": "box",
+     "size": "0.005 0.0175 0.02",
+     "pos": "-0.02 0 -0.21",
+     "quat": "0.926798 0 -0.375559 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FL_calf1_collision",
+     "body": "robot/FL_calf",
+     "type": "cylinder",
+     "size": "0.013 0.025",
+     "pos": "0.011 0 -0.08",
+     "quat": "0.989864 0 -0.142018 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FL_calf2_collision",
+     "body": "robot/FL_calf",
+     "type": "cylinder",
+     "size": "0.012 0.03",
+     "pos": "0.0215 0 -0.13",
+     "quat": "0.99875 0 -0.0499792 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FL_calf3_collision",
+     "body": "robot/FL_calf",
+     "type": "cylinder",
+     "size": "0.012 0.0275",
+     "pos": "0.02 0 -0.185",
+     "quat": "0.997189 0 0.0749297 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FL_wheel_collision",
+     "body": "robot/FL_foot",
+     "type": "cylinder",
+     "size": "0.0859272 0.0259075",
+     "pos": "0 0.0546143 0",
+     "quat": "0.707107 0.707107 0 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FR_thigh1_collision",
+     "body": "robot/FR_thigh",
+     "type": "cylinder",
+     "size": "0.04 0.05",
+     "pos": "0 0.03 0",
+     "quat": "0.707035 0.707179 0 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FR_thigh2_collision",
+     "body": "robot/FR_thigh",
+     "type": "box",
+     "size": "0.0225 0.015 0.07",
+     "pos": "-0.02 0 -0.09",
+     "quat": "0.99875 0 0.0499792 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FR_thigh3_collision",
+     "body": "robot/FR_thigh",
+     "type": "box",
+     "size": "0.005 0.0175 0.02",
+     "pos": "-0.02 0 -0.21",
+     "quat": "0.926798 0 -0.375559 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FR_calf1_collision",
+     "body": "robot/FR_calf",
+     "type": "cylinder",
+     "size": "0.013 0.025",
+     "pos": "0.011 0 -0.08",
+     "quat": "0.989864 0 -0.142018 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FR_calf2_collision",
+     "body": "robot/FR_calf",
+     "type": "cylinder",
+     "size": "0.012 0.03",
+     "pos": "0.0215 0 -0.13",
+     "quat": "0.99875 0 -0.0499792 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FR_calf3_collision",
+     "body": "robot/FR_calf",
+     "type": "cylinder",
+     "size": "0.012 0.0275",
+     "pos": "0.02 0 -0.185",
+     "quat": "0.997189 0 0.0749297 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/FR_wheel_collision",
+     "body": "robot/FR_foot",
+     "type": "cylinder",
+     "size": "0.0859272 0.0259075",
+     "pos": "0 -0.0546143 0",
+     "quat": "0.707107 0.707107 0 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RL_thigh1_collision",
+     "body": "robot/RL_thigh",
+     "type": "cylinder",
+     "size": "0.04 0.05",
+     "pos": "0 -0.03 0",
+     "quat": "0.707035 0.707179 0 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RL_thigh2_collision",
+     "body": "robot/RL_thigh",
+     "type": "box",
+     "size": "0.0225 0.015 0.07",
+     "pos": "-0.02 0 -0.09",
+     "quat": "0.99875 0 0.0499792 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RL_thigh3_collision",
+     "body": "robot/RL_thigh",
+     "type": "box",
+     "size": "0.005 0.0175 0.02",
+     "pos": "-0.02 0 -0.21",
+     "quat": "0.926798 0 -0.375559 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RL_calf1_collision",
+     "body": "robot/RL_calf",
+     "type": "cylinder",
+     "size": "0.013 0.025",
+     "pos": "0.011 0 -0.08",
+     "quat": "0.989864 0 -0.142018 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RL_calf2_collision",
+     "body": "robot/RL_calf",
+     "type": "cylinder",
+     "size": "0.012 0.03",
+     "pos": "0.0215 0 -0.13",
+     "quat": "0.99875 0 -0.0499792 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RL_calf3_collision",
+     "body": "robot/RL_calf",
+     "type": "cylinder",
+     "size": "0.012 0.0275",
+     "pos": "0.02 0 -0.185",
+     "quat": "0.997189 0 0.0749297 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RL_wheel_collision",
+     "body": "robot/RL_foot",
+     "type": "cylinder",
+     "size": "0.0859272 0.0259075",
+     "pos": "0 0.0546143 0",
+     "quat": "0.707107 0.707107 0 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RR_thigh1_collision",
+     "body": "robot/RR_thigh",
+     "type": "cylinder",
+     "size": "0.04 0.05",
+     "pos": "0 0.03 0",
+     "quat": "0.707035 0.707179 0 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RR_thigh2_collision",
+     "body": "robot/RR_thigh",
+     "type": "box",
+     "size": "0.0225 0.015 0.07",
+     "pos": "-0.02 0 -0.09",
+     "quat": "0.99875 0 0.0499792 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RR_thigh3_collision",
+     "body": "robot/RR_thigh",
+     "type": "box",
+     "size": "0.005 0.0175 0.02",
+     "pos": "-0.02 0 -0.21",
+     "quat": "0.926798 0 -0.375559 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RR_calf1_collision",
+     "body": "robot/RR_calf",
+     "type": "cylinder",
+     "size": "0.013 0.025",
+     "pos": "0.011 0 -0.08",
+     "quat": "0.989864 0 -0.142018 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RR_calf2_collision",
+     "body": "robot/RR_calf",
+     "type": "cylinder",
+     "size": "0.012 0.03",
+     "pos": "0.0215 0 -0.13",
+     "quat": "0.99875 0 -0.0499792 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RR_calf3_collision",
+     "body": "robot/RR_calf",
+     "type": "cylinder",
+     "size": "0.012 0.0275",
+     "pos": "0.02 0 -0.185",
+     "quat": "0.997189 0 0.0749297 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    },
+    {
+     "name": "robot/RR_wheel_collision",
+     "body": "robot/RR_foot",
+     "type": "cylinder",
+     "size": "0.0859272 0.0259075",
+     "pos": "0 -0.0546143 0",
+     "quat": "0.707107 0.707107 0 0",
+     "condim": 6,
+     "solref": [
+      0.01
+     ],
+     "friction": null,
+     "contype": 1,
+     "conaffinity": 1,
+     "mesh": null
+    }
+   ],
+   "contact_excludes": [
+    {
+     "body1": "robot/base_link",
+     "body2": "robot/FL_thigh"
+    },
+    {
+     "body1": "robot/base_link",
+     "body2": "robot/FR_thigh"
+    },
+    {
+     "body1": "robot/base_link",
+     "body2": "robot/RL_thigh"
+    },
+    {
+     "body1": "robot/base_link",
+     "body2": "robot/RR_thigh"
+    },
+    {
+     "body1": "robot/FL_thigh",
+     "body2": "robot/FL_foot"
+    },
+    {
+     "body1": "robot/FR_thigh",
+     "body2": "robot/FR_foot"
+    },
+    {
+     "body1": "robot/RL_thigh",
+     "body2": "robot/RL_foot"
+    },
+    {
+     "body1": "robot/RR_thigh",
+     "body2": "robot/RR_foot"
+    }
+   ],
+   "self_collision": "ON except the 8 excludes above"
+  },
+  "visual": {
+   "mesh_geoms": 36,
+   "note": "contype=0/conaffinity=0"
+  },
+  "robot_only_mjcf": {
+   "file": "official_mjlab/robot_as2w_official.xml",
+   "sha256": "ed68b63fde7e9091dca3e945aae714791258106a596ed4577a4becf0904655f7",
+   "description": "official robot/* subtree + official options/actuators/excludes/keyframe; meshdir=../flat/meshes; no terrain; ccd_iterations omitted for mujoco 3.2.3 compat"
+  }
+ },
+ "environment": {
+  "mujoco_version_official": "3.11.0",
+  "timestep": 0.005,
+  "integrator": "implicitfast",
+  "cone": "pyramidal",
+  "solver": "newton",
+  "iterations": 10,
+  "ls_iterations": 20,
+  "tolerance": 1e-08,
+  "ccd_iterations": 50,
+  "gravity": [
+   0.0,
+   0.0,
+   -9.81
+  ],
+  "terrain": {
+   "geom": "terrain",
+   "type": "plane",
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.02,
+    1.0
+   ],
+   "solimp": [
+    0.9,
+    0.95,
+    0.001,
+    0.5,
+    2.0
+   ],
+   "condim": 3
+  },
+  "effective_robot_ground_contact": {
+   "dim": 6,
+   "friction": [
+    1.0,
+    1.0,
+    0.005,
+    0.0001,
+    0.0001
+   ],
+   "solref": [
+    0.015,
+    1.0
+   ],
+   "solimp": [
+    0.9,
+    0.95,
+    0.001,
+    0.5,
+    2.0
+   ],
+   "rules": {
+    "friction": "element-wise max(geom1, geom2) -> max(robot 1.0, terrain 1.0) = 1.0",
+    "solref": "solmix-weighted average (default solmix=1) -> avg(terrain 0.02, robot 0.01) = 0.015",
+    "condim": "max(terrain 3, robot 6) = 6",
+    "verified_on": "P3 venv mujoco 3.2.3: contact print for robot/FR_foot & robot/FR_calf on terrain"
+   }
+  }
+ },
+ "control": {
+  "type": "official affine PD actuators + per-substep PMSM envelope clip",
+  "actuators": [
+   {
+    "name": "robot/FL_hip_joint",
+    "joint": "robot/FL_hip_joint",
+    "biastype": "affine",
+    "gainprm": [
+     102.644
+    ],
+    "biasprm": [
+     0.0,
+     -102.644,
+     -6.53451
+    ],
+    "kp": 102.644,
+    "kd": 6.53451,
+    "forcerange": [
+     -60.0,
+     60.0
+    ],
+    "ctrlrange": [
+     -1.36955,
+     1.36955
+    ],
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "leg_position_pd"
+   },
+   {
+    "name": "robot/FL_thigh_joint",
+    "joint": "robot/FL_thigh_joint",
+    "biastype": "affine",
+    "gainprm": [
+     102.644
+    ],
+    "biasprm": [
+     0.0,
+     -102.644,
+     -6.53451
+    ],
+    "kp": 102.644,
+    "kd": 6.53451,
+    "forcerange": [
+     -60.0,
+     60.0
+    ],
+    "ctrlrange": [
+     -2.58455,
+     4.07655
+    ],
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "leg_position_pd"
+   },
+   {
+    "name": "robot/FL_calf_joint",
+    "joint": "robot/FL_calf_joint",
+    "biastype": "affine",
+    "gainprm": [
+     150.018
+    ],
+    "biasprm": [
+     0.0,
+     -150.018,
+     -9.55044
+    ],
+    "kp": 150.018,
+    "kd": 9.55044,
+    "forcerange": [
+     -90.0,
+     90.0
+    ],
+    "ctrlrange": [
+     -3.36763,
+     -0.213372
+    ],
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "leg_position_pd"
+   },
+   {
+    "name": "robot/FL_foot_joint",
+    "joint": "robot/FL_foot_joint",
+    "biastype": "affine",
+    "gainprm": [
+     0.5
+    ],
+    "biasprm": [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    "kp": 0.0,
+    "kd": 0.5,
+    "forcerange": [
+     -15.0,
+     15.0
+    ],
+    "ctrlrange": null,
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "wheel_velocity_servo"
+   },
+   {
+    "name": "robot/FR_hip_joint",
+    "joint": "robot/FR_hip_joint",
+    "biastype": "affine",
+    "gainprm": [
+     102.644
+    ],
+    "biasprm": [
+     0.0,
+     -102.644,
+     -6.53451
+    ],
+    "kp": 102.644,
+    "kd": 6.53451,
+    "forcerange": [
+     -60.0,
+     60.0
+    ],
+    "ctrlrange": [
+     -1.36955,
+     1.36955
+    ],
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "leg_position_pd"
+   },
+   {
+    "name": "robot/FR_thigh_joint",
+    "joint": "robot/FR_thigh_joint",
+    "biastype": "affine",
+    "gainprm": [
+     102.644
+    ],
+    "biasprm": [
+     0.0,
+     -102.644,
+     -6.53451
+    ],
+    "kp": 102.644,
+    "kd": 6.53451,
+    "forcerange": [
+     -60.0,
+     60.0
+    ],
+    "ctrlrange": [
+     -2.58455,
+     4.07655
+    ],
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "leg_position_pd"
+   },
+   {
+    "name": "robot/FR_calf_joint",
+    "joint": "robot/FR_calf_joint",
+    "biastype": "affine",
+    "gainprm": [
+     150.018
+    ],
+    "biasprm": [
+     0.0,
+     -150.018,
+     -9.55044
+    ],
+    "kp": 150.018,
+    "kd": 9.55044,
+    "forcerange": [
+     -90.0,
+     90.0
+    ],
+    "ctrlrange": [
+     -3.36763,
+     -0.213372
+    ],
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "leg_position_pd"
+   },
+   {
+    "name": "robot/FR_foot_joint",
+    "joint": "robot/FR_foot_joint",
+    "biastype": "affine",
+    "gainprm": [
+     0.5
+    ],
+    "biasprm": [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    "kp": 0.0,
+    "kd": 0.5,
+    "forcerange": [
+     -15.0,
+     15.0
+    ],
+    "ctrlrange": null,
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "wheel_velocity_servo"
+   },
+   {
+    "name": "robot/RL_hip_joint",
+    "joint": "robot/RL_hip_joint",
+    "biastype": "affine",
+    "gainprm": [
+     102.644
+    ],
+    "biasprm": [
+     0.0,
+     -102.644,
+     -6.53451
+    ],
+    "kp": 102.644,
+    "kd": 6.53451,
+    "forcerange": [
+     -60.0,
+     60.0
+    ],
+    "ctrlrange": [
+     -1.36955,
+     1.36955
+    ],
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "leg_position_pd"
+   },
+   {
+    "name": "robot/RL_thigh_joint",
+    "joint": "robot/RL_thigh_joint",
+    "biastype": "affine",
+    "gainprm": [
+     102.644
+    ],
+    "biasprm": [
+     0.0,
+     -102.644,
+     -6.53451
+    ],
+    "kp": 102.644,
+    "kd": 6.53451,
+    "forcerange": [
+     -60.0,
+     60.0
+    ],
+    "ctrlrange": [
+     -1.88455,
+     4.77455
+    ],
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "leg_position_pd"
+   },
+   {
+    "name": "robot/RL_calf_joint",
+    "joint": "robot/RL_calf_joint",
+    "biastype": "affine",
+    "gainprm": [
+     150.018
+    ],
+    "biasprm": [
+     0.0,
+     -150.018,
+     -9.55044
+    ],
+    "kp": 150.018,
+    "kd": 9.55044,
+    "forcerange": [
+     -90.0,
+     90.0
+    ],
+    "ctrlrange": [
+     -3.36763,
+     -0.213372
+    ],
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "leg_position_pd"
+   },
+   {
+    "name": "robot/RL_foot_joint",
+    "joint": "robot/RL_foot_joint",
+    "biastype": "affine",
+    "gainprm": [
+     0.5
+    ],
+    "biasprm": [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    "kp": 0.0,
+    "kd": 0.5,
+    "forcerange": [
+     -15.0,
+     15.0
+    ],
+    "ctrlrange": null,
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "wheel_velocity_servo"
+   },
+   {
+    "name": "robot/RR_hip_joint",
+    "joint": "robot/RR_hip_joint",
+    "biastype": "affine",
+    "gainprm": [
+     102.644
+    ],
+    "biasprm": [
+     0.0,
+     -102.644,
+     -6.53451
+    ],
+    "kp": 102.644,
+    "kd": 6.53451,
+    "forcerange": [
+     -60.0,
+     60.0
+    ],
+    "ctrlrange": [
+     -1.36955,
+     1.36955
+    ],
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "leg_position_pd"
+   },
+   {
+    "name": "robot/RR_thigh_joint",
+    "joint": "robot/RR_thigh_joint",
+    "biastype": "affine",
+    "gainprm": [
+     102.644
+    ],
+    "biasprm": [
+     0.0,
+     -102.644,
+     -6.53451
+    ],
+    "kp": 102.644,
+    "kd": 6.53451,
+    "forcerange": [
+     -60.0,
+     60.0
+    ],
+    "ctrlrange": [
+     -1.88455,
+     4.77455
+    ],
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "leg_position_pd"
+   },
+   {
+    "name": "robot/RR_calf_joint",
+    "joint": "robot/RR_calf_joint",
+    "biastype": "affine",
+    "gainprm": [
+     150.018
+    ],
+    "biasprm": [
+     0.0,
+     -150.018,
+     -9.55044
+    ],
+    "kp": 150.018,
+    "kd": 9.55044,
+    "forcerange": [
+     -90.0,
+     90.0
+    ],
+    "ctrlrange": [
+     -3.36763,
+     -0.213372
+    ],
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "leg_position_pd"
+   },
+   {
+    "name": "robot/RR_foot_joint",
+    "joint": "robot/RR_foot_joint",
+    "biastype": "affine",
+    "gainprm": [
+     0.5
+    ],
+    "biasprm": [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    "kp": 0.0,
+    "kd": 0.5,
+    "forcerange": [
+     -15.0,
+     15.0
+    ],
+    "ctrlrange": null,
+    "ctrllimited": false,
+    "forcelimited": true,
+    "role": "wheel_velocity_servo"
+   }
+  ],
+  "legs": "ctrl = position target (q0 + alpha*a); tau = kp*(ctrl-q) - kd*qd, forcerange ±60/60/90",
+  "wheels": "ctrl = velocity target (clip(alpha*a, ±98.47)); tau = kd*(ctrl - qd), kd=0.5, forcerange ±15",
+  "pmsm": {
+   "clip": true,
+   "motor_knee": 0.7,
+   "tau_max": [
+    60.0,
+    60.0,
+    90.0,
+    15.0,
+    60.0,
+    60.0,
+    90.0,
+    15.0,
+    60.0,
+    60.0,
+    90.0,
+    15.0,
+    60.0,
+    60.0,
+    90.0,
+    15.0
+   ],
+   "w_max": [
+    25.0,
+    25.0,
+    16.67,
+    98.47,
+    25.0,
+    25.0,
+    16.67,
+    98.47,
+    25.0,
+    25.0,
+    16.67,
+    98.47,
+    25.0,
+    25.0,
+    16.67,
+    98.47
+   ],
+   "speed_limits_from": "action.joint_velocity_limit (hip 25, thigh 25, calf 16.67, wheel 98.47 rad/s)",
+   "formula": "k_m=1-knee; w_r=qd/w_max; tau_lo/hi=tau_max*clip((±1-w_r)/k_m,-1,1); u_lo/hi = q+(tau+kd*qd)/kp (legs) or qd+tau/kd (wheels); ctrl=clip(u_des,u_lo,u_hi)",
+   "reference_impl": "tools/anymotion_core.py::_pmsm_clip_ctrl",
+   "per": "each 5 ms physics substep (4 per 50 Hz control frame)"
+  },
+  "action": {
+   "dim": 16,
+   "default_q": [
+    0.0,
+    0.9,
+    -1.8,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0,
+    0.0,
+    0.9,
+    -1.8,
+    0.0
+   ],
+   "action_scale": [
+    0.1461363225610641,
+    0.1461363225610641,
+    0.1499820152600395,
+    11.641443538998836,
+    0.1461363225610641,
+    0.1461363225610641,
+    0.1499820152600395,
+    11.641443538998836,
+    0.1461363225610641,
+    0.1461363225610641,
+    0.1499820152600395,
+    11.641443538998836,
+    0.1461363225610641,
+    0.1461363225610641,
+    0.1499820152600395,
+    11.641443538998836
+   ],
+   "velocity_joints": [
+    "FL_foot_joint",
+    "FR_foot_joint",
+    "RL_foot_joint",
+    "RR_foot_joint"
+   ],
+   "velocity_limit": [
+    null,
+    null,
+    null,
+    98.47,
+    null,
+    null,
+    null,
+    98.47,
+    null,
+    null,
+    null,
+    98.47,
+    null,
+    null,
+    null,
+    98.47
+   ],
+   "joint_velocity_limit": [
+    25.0,
+    25.0,
+    16.67,
+    98.47,
+    25.0,
+    25.0,
+    16.67,
+    98.47,
+    25.0,
+    25.0,
+    16.67,
+    98.47,
+    25.0,
+    25.0,
+    16.67,
+    98.47
+   ],
+   "legs": "q0 + alpha * a",
+   "wheels": "clip(alpha * a, ±velocity_limit)"
+  },
+  "control_hz": 50.0,
+  "physics_dt": 0.005,
+  "decimation": 4
+ },
+ "contract": {
+  "observation": {
+   "dim": 60,
+   "history": 10,
+   "history_shape": [
+    1,
+    10,
+    60
+   ],
+   "components": [
+    {
+     "name": "q-q0",
+     "dim": 16
+    },
+    {
+     "name": "dq",
+     "dim": 16
+    },
+    {
+     "name": "base_ang_vel_b",
+     "dim": 3
+    },
+    {
+     "name": "-R[2,:] (gravity)",
+     "dim": 3
+    },
+    {
+     "name": "a_prev",
+     "dim": 16
+    },
+    {
+     "name": "(R_ref^T R)[:, :2].reshape(6)",
+     "dim": 6
+    }
+   ]
+  },
+  "goal": {
+   "dim": 470,
+   "frames": 10,
+   "q_offset_in_goal": 15,
+   "note": "goal = 470 dims: 10 frames x (root pos 3 + quat 4 + q 16 + ...)"
+  },
+  "policy_io": {
+   "file": "policy.onnx",
+   "opset": 17,
+   "inputs": {
+    "obs_hist": [
+     1,
+     10,
+     60
+    ],
+    "goal": [
+     1,
+     470
+    ]
+   },
+   "outputs": {
+    "action": [
+     1,
+     16
+    ]
+   },
+   "dtype": "float32",
+   "check": {
+    "onnxruntime_vs_torch_fp32_max_abs_random_inputs": 3.814697265625e-05
+   }
+  },
+  "reset": "official robot teleported to reference frame 0 (root pos/quat/vel + joint q/qd), warmstart zeroed",
+  "termination": {
+   "height_m": 0.095,
+   "tilt": 0.8,
+   "ori_rad": 0.6
+  },
+  "init_height_m": 0.3495,
+  "strict_success": {
+   "text": "|drot| < 30.0 deg, ori_end < 30.0 deg, z_max < 0.0874 m, xy_end < 0.3500 m",
+   "drot_deg_lt": 30.0,
+   "ori_end_deg_lt": 30.0,
+   "z_max_m_lt": 0.087375,
+   "xy_end_m_lt": 0.35,
+   "tracked_to_end": true,
+   "never_failed": true,
+   "formula": "max_dz=min(0.10, 0.25*init_height); max_xy=max(0.35, 0.75*init_height); full = T>=L-1 and never_failed; strict = full and |drot|<30 and ori_end<30 and z_max<max_dz and xy_end<max_xy",
+   "reference_impl": "tools/anymotion_core.py::clip_metrics"
+  },
+  "hold_s": 1.0,
+  "note": "matched by tools/anymotion_run.py (standalone official scene) and the in-FSM player (as2w_fsm.py::AnyMotionWorld)"
+ },
+ "policy": {
+  "file": "assets/anymotion/policy.onnx",
+  "sha256": "6dd593acf9028d9e390d266f5d801d7cc5ccddc3a5dd65d886efa930fe4390a5",
+  "opset": 17,
+  "inputs": {
+   "obs_hist": [
+    1,
+    10,
+    60
+   ],
+   "goal": [
+    1,
+    470
+   ]
+  },
+  "outputs": {
+   "action": [
+    1,
+    16
+   ]
+  },
+  "dtype": "float32"
+ },
+ "references": {
+  "dir": "assets/anymotion/reference/",
+  "count": 104,
+  "row_size": 515,
+  "dtype": "float32 little-endian",
+  "columns": [
+   {
+    "name": "goal",
+    "size": 470
+   },
+   {
+    "name": "ref_root_pos",
+    "size": 3
+   },
+   {
+    "name": "ref_root_quat_wxyz",
+    "size": 4
+   },
+   {
+    "name": "ref_root_v_world",
+    "size": 3
+   },
+   {
+    "name": "ref_root_w_world",
+    "size": 3
+   },
+   {
+    "name": "ref_q",
+    "size": 16
+   },
+   {
+    "name": "ref_qd",
+    "size": 16
+   }
+  ],
+  "families": {
+   "twist": 18,
+   "pitch": 35,
+   "jump": 27,
+   "roll": 18,
+   "transition": 6
+  },
+  "clips": [
+   {
+    "index": 1,
+    "clip": "F2F_back180_twist180_approx",
+    "family": "twist",
+    "frames": 163,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 2,
+    "clip": "F2F_back360",
+    "family": "pitch",
+    "frames": 158,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 3,
+    "clip": "F2F_back720",
+    "family": "pitch",
+    "frames": 186,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 4,
+    "clip": "F2F_front180_twist180_approx",
+    "family": "twist",
+    "frames": 163,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 5,
+    "clip": "F2F_front360",
+    "family": "pitch",
+    "frames": 162,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 6,
+    "clip": "F2F_front720",
+    "family": "pitch",
+    "frames": 177,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 7,
+    "clip": "F2F_jump",
+    "family": "jump",
+    "frames": 135,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 8,
+    "clip": "F2F_jump_yaw180",
+    "family": "jump",
+    "frames": 142,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 9,
+    "clip": "F2F_jump_yaw360",
+    "family": "jump",
+    "frames": 151,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 10,
+    "clip": "F2F_left360",
+    "family": "roll",
+    "frames": 156,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 11,
+    "clip": "F2F_right360",
+    "family": "roll",
+    "frames": 156,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 12,
+    "clip": "F2H",
+    "family": "transition",
+    "frames": 138,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 13,
+    "clip": "F2H_back180",
+    "family": "pitch",
+    "frames": 151,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 14,
+    "clip": "F2H_back360_twist180_approx",
+    "family": "twist",
+    "frames": 149,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 15,
+    "clip": "F2H_back540",
+    "family": "pitch",
+    "frames": 162,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 16,
+    "clip": "F2H_front180",
+    "family": "pitch",
+    "frames": 157,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 17,
+    "clip": "F2H_front360_twist180_approx",
+    "family": "twist",
+    "frames": 159,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 18,
+    "clip": "F2H_front540",
+    "family": "pitch",
+    "frames": 162,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 19,
+    "clip": "F2H_jump",
+    "family": "jump",
+    "frames": 151,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 20,
+    "clip": "F2H_jump_yaw180",
+    "family": "jump",
+    "frames": 152,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 21,
+    "clip": "F2H_jump_yaw360",
+    "family": "jump",
+    "frames": 155,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 22,
+    "clip": "F2H_left360",
+    "family": "roll",
+    "frames": 156,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 23,
+    "clip": "F2H_right360",
+    "family": "roll",
+    "frames": 156,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 24,
+    "clip": "F2Q",
+    "family": "transition",
+    "frames": 139,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 25,
+    "clip": "F2Q_back450",
+    "family": "pitch",
+    "frames": 160,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 26,
+    "clip": "F2Q_back450_twist180_approx",
+    "family": "twist",
+    "frames": 181,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 27,
+    "clip": "F2Q_back810",
+    "family": "pitch",
+    "frames": 185,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 28,
+    "clip": "F2Q_front270",
+    "family": "pitch",
+    "frames": 160,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 29,
+    "clip": "F2Q_front270_twist180_approx",
+    "family": "twist",
+    "frames": 164,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 30,
+    "clip": "F2Q_front630",
+    "family": "pitch",
+    "frames": 167,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 31,
+    "clip": "F2Q_jump",
+    "family": "jump",
+    "frames": 147,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 32,
+    "clip": "F2Q_jump_yaw180",
+    "family": "jump",
+    "frames": 151,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 33,
+    "clip": "F2Q_jump_yaw360",
+    "family": "jump",
+    "frames": 153,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 34,
+    "clip": "F2Q_left360",
+    "family": "roll",
+    "frames": 152,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 35,
+    "clip": "F2Q_right360",
+    "family": "roll",
+    "frames": 152,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 36,
+    "clip": "H2F",
+    "family": "transition",
+    "frames": 138,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 37,
+    "clip": "H2F_back180",
+    "family": "pitch",
+    "frames": 153,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 38,
+    "clip": "H2F_back360_twist180_approx",
+    "family": "twist",
+    "frames": 162,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 39,
+    "clip": "H2F_back540",
+    "family": "pitch",
+    "frames": 165,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 40,
+    "clip": "H2F_front180",
+    "family": "pitch",
+    "frames": 146,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 41,
+    "clip": "H2F_front360_twist180_approx",
+    "family": "twist",
+    "frames": 157,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 42,
+    "clip": "H2F_front540",
+    "family": "pitch",
+    "frames": 165,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 43,
+    "clip": "H2F_jump",
+    "family": "jump",
+    "frames": 146,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 44,
+    "clip": "H2F_jump_yaw180",
+    "family": "jump",
+    "frames": 156,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 45,
+    "clip": "H2F_jump_yaw360",
+    "family": "jump",
+    "frames": 163,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 46,
+    "clip": "H2F_left360",
+    "family": "roll",
+    "frames": 157,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 47,
+    "clip": "H2F_right360",
+    "family": "roll",
+    "frames": 157,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 48,
+    "clip": "H2H_back180_twist180_approx",
+    "family": "twist",
+    "frames": 162,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 49,
+    "clip": "H2H_back360",
+    "family": "pitch",
+    "frames": 158,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 50,
+    "clip": "H2H_back720",
+    "family": "pitch",
+    "frames": 184,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 51,
+    "clip": "H2H_front180_twist180_approx",
+    "family": "twist",
+    "frames": 168,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 52,
+    "clip": "H2H_front360",
+    "family": "pitch",
+    "frames": 159,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 53,
+    "clip": "H2H_front720",
+    "family": "pitch",
+    "frames": 173,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 54,
+    "clip": "H2H_jump",
+    "family": "jump",
+    "frames": 135,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 55,
+    "clip": "H2H_jump_yaw180",
+    "family": "jump",
+    "frames": 141,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 56,
+    "clip": "H2H_jump_yaw360",
+    "family": "jump",
+    "frames": 153,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 57,
+    "clip": "H2H_left360",
+    "family": "roll",
+    "frames": 159,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 58,
+    "clip": "H2H_right360",
+    "family": "roll",
+    "frames": 158,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 59,
+    "clip": "H2Q",
+    "family": "transition",
+    "frames": 138,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 60,
+    "clip": "H2Q_back270",
+    "family": "pitch",
+    "frames": 159,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 61,
+    "clip": "H2Q_back270_twist180_approx",
+    "family": "twist",
+    "frames": 187,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 62,
+    "clip": "H2Q_back630",
+    "family": "pitch",
+    "frames": 170,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 63,
+    "clip": "H2Q_front450",
+    "family": "pitch",
+    "frames": 164,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 64,
+    "clip": "H2Q_front450_twist180_approx",
+    "family": "twist",
+    "frames": 166,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 65,
+    "clip": "H2Q_jump",
+    "family": "jump",
+    "frames": 147,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 66,
+    "clip": "H2Q_jump_yaw180",
+    "family": "jump",
+    "frames": 149,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 67,
+    "clip": "H2Q_jump_yaw360",
+    "family": "jump",
+    "frames": 154,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 68,
+    "clip": "H2Q_left360",
+    "family": "roll",
+    "frames": 150,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 69,
+    "clip": "H2Q_right360",
+    "family": "roll",
+    "frames": 150,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 70,
+    "clip": "Q2F",
+    "family": "transition",
+    "frames": 139,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 71,
+    "clip": "Q2F_back270",
+    "family": "pitch",
+    "frames": 159,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 72,
+    "clip": "Q2F_back450_twist180_approx",
+    "family": "twist",
+    "frames": 171,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 73,
+    "clip": "Q2F_back630",
+    "family": "pitch",
+    "frames": 174,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 74,
+    "clip": "Q2F_front270_twist180_approx",
+    "family": "twist",
+    "frames": 169,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 75,
+    "clip": "Q2F_front450",
+    "family": "pitch",
+    "frames": 169,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 76,
+    "clip": "Q2F_front810",
+    "family": "pitch",
+    "frames": 187,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 77,
+    "clip": "Q2F_jump",
+    "family": "jump",
+    "frames": 147,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 78,
+    "clip": "Q2F_jump_yaw180",
+    "family": "jump",
+    "frames": 153,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 79,
+    "clip": "Q2F_jump_yaw360",
+    "family": "jump",
+    "frames": 156,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 80,
+    "clip": "Q2F_left360",
+    "family": "roll",
+    "frames": 152,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 81,
+    "clip": "Q2F_right360",
+    "family": "roll",
+    "frames": 152,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 82,
+    "clip": "Q2H",
+    "family": "transition",
+    "frames": 138,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 83,
+    "clip": "Q2H_back270_twist180_approx",
+    "family": "twist",
+    "frames": 171,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 84,
+    "clip": "Q2H_back450",
+    "family": "pitch",
+    "frames": 166,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 85,
+    "clip": "Q2H_back810",
+    "family": "pitch",
+    "frames": 194,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 86,
+    "clip": "Q2H_front270",
+    "family": "pitch",
+    "frames": 160,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 87,
+    "clip": "Q2H_front450_twist180_approx",
+    "family": "twist",
+    "frames": 169,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 88,
+    "clip": "Q2H_front630",
+    "family": "pitch",
+    "frames": 174,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 89,
+    "clip": "Q2H_jump",
+    "family": "jump",
+    "frames": 145,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 90,
+    "clip": "Q2H_jump_yaw180",
+    "family": "jump",
+    "frames": 154,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 91,
+    "clip": "Q2H_jump_yaw360",
+    "family": "jump",
+    "frames": 160,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 92,
+    "clip": "Q2H_left360",
+    "family": "roll",
+    "frames": 155,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 93,
+    "clip": "Q2H_right360",
+    "family": "roll",
+    "frames": 155,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 94,
+    "clip": "Q2Q_back360",
+    "family": "pitch",
+    "frames": 156,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 95,
+    "clip": "Q2Q_back360_twist180_approx",
+    "family": "twist",
+    "frames": 160,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 96,
+    "clip": "Q2Q_back720",
+    "family": "pitch",
+    "frames": 163,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 97,
+    "clip": "Q2Q_front360",
+    "family": "pitch",
+    "frames": 159,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 98,
+    "clip": "Q2Q_front360_twist180_approx",
+    "family": "twist",
+    "frames": 168,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 99,
+    "clip": "Q2Q_front720",
+    "family": "pitch",
+    "frames": 179,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 100,
+    "clip": "Q2Q_jump",
+    "family": "jump",
+    "frames": 130,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 101,
+    "clip": "Q2Q_jump_yaw180",
+    "family": "jump",
+    "frames": 142,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 102,
+    "clip": "Q2Q_jump_yaw360",
+    "family": "jump",
+    "frames": 162,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 103,
+    "clip": "Q2Q_left360",
+    "family": "roll",
+    "frames": 148,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   },
+   {
+    "index": 104,
+    "clip": "Q2Q_right360",
+    "family": "roll",
+    "frames": 148,
+    "official_bestpt_full": true,
+    "official_bestpt_strict": true,
+    "official_released_onnx_strict": true
+   }
+  ],
+  "sha256": {
+   "F2F_back180_twist180_approx": "18d3362c7ec458b2eb18f7b092474ac11e0a4b57065f9d7ff3a0e0a03b48a016",
+   "F2F_back360": "f9b20b1f554bb8b8752ba78c70c3d32337a9c05bb95f875bc157eee8624fb535",
+   "F2F_back720": "08e5810fe3148397e866313e4a637866b2e7f339b0b269d5e7aaf5ff54442ade",
+   "F2F_front180_twist180_approx": "3be779f98685ea350d6752ca29f746dc50d727a3224c4239d193d199f24511d7",
+   "F2F_front360": "ebbc06323a953e92c835e7de0644927f7d5666b59deee7861787982d3ad4df36",
+   "F2F_front720": "c8cfd2dde0c1b0b7b8cb9203501be0a076345d8eb5b0f3b6c82be4146bd45a6e",
+   "F2F_jump": "70fb6bb6944eac70286706ff71f0a451f30686f1f9d28ee548d3a04bf90d0f42",
+   "F2F_jump_yaw180": "29b463cd50e8fe453615c967ed9d2033bf89b5a1e188b2eddc88573738fa331e",
+   "F2F_jump_yaw360": "966bdc502a37ad6925ac91a39e38d68fe5e953a511d8d63e135aadbcb5560380",
+   "F2F_left360": "e3bf34e7ee0c39ca615aa8a6760750c21e06fe92e99a49b9c2effc2828b0fa12",
+   "F2F_right360": "777e0049b3f92b5550a81042f4cd40c5165847f2f8455fd8e0b3deb8003c54f1",
+   "F2H": "912fd6b653778096994b72af68c85d806d4999c36f203b121b5fde76b4f87cfd",
+   "F2H_back180": "ea89777142d660cade8125b9a61e69a1b35a7d61f6411757644ed5f038778c64",
+   "F2H_back360_twist180_approx": "2caab7eb1ec64099e7a453f8818865a28653136d410e689300bc6ca614f360b9",
+   "F2H_back540": "ee12f2d02d472992ecf61947a3b5b2168cb78bc644f0d7acfbbe9287e86f81ee",
+   "F2H_front180": "88c24d97c174a6ddefbfae041f3b88a49dcb671b8a46555c45c2f48b965c9c76",
+   "F2H_front360_twist180_approx": "f955291464d86f60553a26e244317031f4de0c5854c42922036c44a993791119",
+   "F2H_front540": "7aa016f6ce82ef8172390de87d18da9b84e5cb7fe0cfb377864b0f9dedcf8114",
+   "F2H_jump": "ea89777142d660cade8125b9a61e69a1b35a7d61f6411757644ed5f038778c64",
+   "F2H_jump_yaw180": "c87a658ca68e726e0a9f6467b62102435efdd2c67a89a01add2604ab050bc60e",
+   "F2H_jump_yaw360": "bb3392f38f4f6480bceb1fb58da4e516d26379619c7556b41de8aea781557eab",
+   "F2H_left360": "cee208e8d2825b8bfcd5dc8b8d14cdfd9778cf67f7d5c9e690f2d33042069533",
+   "F2H_right360": "9d4f001f79c1c83ecce0f8350d8a81f2b84687f55c8658f1fdc9de3bce5891ec",
+   "F2Q": "9818529d12249ec559d51fd7a4c769858877ff638f6e4f2554bb505ad8d525ff",
+   "F2Q_back450": "8959145b4f376290c41417828fcdc57b573ba9fa7f92c11e2dd0ffbd850089b5",
+   "F2Q_back450_twist180_approx": "69e8b1b7309ea0ffc535250b60bd59b16892fed4dbabb238cfa795f422d06843",
+   "F2Q_back810": "97df25993b961fa7cf4cdc38fedfd11dd2b62fa9b7d2d22ca2dfa024404ca638",
+   "F2Q_front270": "0d9031b737ab308b42aaf76c5c90f9a6242f5b209975b6fb90030cc00a3e51f8",
+   "F2Q_front270_twist180_approx": "82ac09a83cb273c6e61051f19cad7a40b95268120a498f087e1b8d366ea24415",
+   "F2Q_front630": "3886872c37bb8e72a7f24f995cd4b55fe32ad52b0db84e4158428bf4057e4b4a",
+   "F2Q_jump": "d6b7e6c06b1937a72465ab1c553b90789699cb1de254b1030b77514ce77783f4",
+   "F2Q_jump_yaw180": "8a1bd55b931d1b308955c6ace33a842c974fd70d1bc2899cc1eee479099ec229",
+   "F2Q_jump_yaw360": "a951cca6a382de248b0c5cd32da8f16b825948acf100f905f9bcc744ca3e09f3",
+   "F2Q_left360": "bb9a2818a2079abd36529a0d66ef911118cc7a09d07c825271caa85844ecbdd7",
+   "F2Q_right360": "1bb47dfb1295010e9606f28fd6a8421d2fbf3fae8ed548758324ff67b9dc2092",
+   "H2F": "1297e1dc19f335884e01a39b326e49bb5ef2055b560260e67ac5b3ad09054cb5",
+   "H2F_back180": "7cd36e703870aa3e0810d824561badef3331caefa9f53fe83961db34ff616b6a",
+   "H2F_back360_twist180_approx": "cc8a9db5401fea6660c9418dfaa188b66dbb7bdf6954795153dffb615d7252ea",
+   "H2F_back540": "e1aa5fa59c07746d1a0534332c069d8eb5e634dc3709f5374366db9dc44c6fd5",
+   "H2F_front180": "4ed3e7d83cd64587989c9a318009fd03cac25d7044693279426f5c248201d692",
+   "H2F_front360_twist180_approx": "d7ddf2e635e470df8cc168e082fe5428824f66f46677b5d7a3eedf28f8ff0965",
+   "H2F_front540": "a64fcdfb6298022af01875a29f5697c27fe67bb27f47f49bd889231f2271f5d9",
+   "H2F_jump": "4ed3e7d83cd64587989c9a318009fd03cac25d7044693279426f5c248201d692",
+   "H2F_jump_yaw180": "7036ec14f2c16db0958497baefd124caf2449c4c1d8a216b41b8d9113e08598e",
+   "H2F_jump_yaw360": "9d077be65979f72b8894fde0dfda05d1d80ed9df9caca445bc88589c3090a1d9",
+   "H2F_left360": "781431847d5401ac2cbc59e93d58a6c580ff485508f00617795ad9559b99a4af",
+   "H2F_right360": "d8cee6816b92530fc8c68b1dfc1cc84eec5cfc2578556e26b97b32e8ce6be83a",
+   "H2H_back180_twist180_approx": "436315a0e5971dec22d0cccc2ece30f18fa3015f807aaf6a724a3ae5be8d74be",
+   "H2H_back360": "5034f0acf7e7df3328090604b90d289bd6f986ad01ef264225c49f78cc2cfccf",
+   "H2H_back720": "bc013cc10eab9290bed7885bc8a81bbac1344214a3f67cae7a951356725a1e51",
+   "H2H_front180_twist180_approx": "786a78d99b137660dc801727b7b7d58b70a0b654c575ce6039b37343b753b8d5",
+   "H2H_front360": "8177f272436abab6b5a5952f968a69e373beaf82f0367a8bbb8deac438107a31",
+   "H2H_front720": "8c928a7d3ec7283f64645ed68f35cc8552d2bf04ce8067491edb1f482dd0a08d",
+   "H2H_jump": "a64cf3dbe37c10428c18ce854d4e9451a21e9c0464c2c28bd99c2819069524c3",
+   "H2H_jump_yaw180": "acdccecc96d0f0cf0f04756dd694540a345d544787a42389af3ae729f288912a",
+   "H2H_jump_yaw360": "709bda9a0e6d12980272cfae5113134048105e8539ea4d6eb301edd7147948de",
+   "H2H_left360": "a6bc16334e7e9395449da54099d8d8fe99020dea67f0c37400adcda534fe721f",
+   "H2H_right360": "6dd4f9e69f6cf67bc608b41d9bb417b2796ac10b0142514f72b8eb511f625b61",
+   "H2Q": "d7a3085909bbb98a223372f2f7e03f0b69dc28a1c986f09af62a06494fc21171",
+   "H2Q_back270": "f44823a7a3a73256cd3f39d2f23c3cbf9d042002aa73f74026f94343e1d9f867",
+   "H2Q_back270_twist180_approx": "a2a93f55a12406971a4afbcd37553bab45241208de1e743ac1d4699b7d4f638f",
+   "H2Q_back630": "56d4f93b8705a1c4e0a30384709cceddae4a66e7e8ba0ab666ffe6ba04d6dabc",
+   "H2Q_front450": "f1d4b0d0f3ce1751f0b67c4e382187399df65faec355bc0af9a6c634de36d81f",
+   "H2Q_front450_twist180_approx": "b4aab62ba8118433ef16e47286226e34d81de5a021f44d883cec12de91b69a14",
+   "H2Q_jump": "7c078362a0a6c1b75b83625b5054d5d6277e623198fbf44a0657a01e8278aca8",
+   "H2Q_jump_yaw180": "3a423ebbd21110e9c2b3d93a4a89e1447ba99aa5c0fbd9e6964111b8f20799b1",
+   "H2Q_jump_yaw360": "730731ec155d259e229b1e199e63366f955d5ddd6ccfe1c3a28ef95ed942fbac",
+   "H2Q_left360": "2643a3c7b803f123916d6e5084d2cf4c98da4bbe313b245c4782483470d7a40c",
+   "H2Q_right360": "f008654e1e873f04383ca7279d1699cbab2829fe70f03c8da09c3e80c8b1769c",
+   "Q2F": "6818186c42660f1b0f01af1baab6d15d5eb545d900c0584b285686c75f1fea1c",
+   "Q2F_back270": "45685609ea8052d4409a20931c0f85367a562e2405e1b9af34621ec000fd5da1",
+   "Q2F_back450_twist180_approx": "ff5705169c248bd414c508c72c585a9e87e036229f7796d88cb56143811a8577",
+   "Q2F_back630": "53ae1cbd3b1bca9554e126eea238d0b56ac432b15bf23b696d6398db8611c171",
+   "Q2F_front270_twist180_approx": "c924fb026d2921c622a33c0b8d56ee2cfe60767e3fb17494c8648e824c008a8d",
+   "Q2F_front450": "b4d1f968203387319d9e7a9f2b0c30fe9b9a25df95ab674bb2106b19847d76ec",
+   "Q2F_front810": "449756bda4566fcd2da304874247034ec8eaa5ed9c510382934e1efd76768b44",
+   "Q2F_jump": "279f010677a0ad725b310c3db4fc4a3d61e14e39aec0d996201d27234a946eaa",
+   "Q2F_jump_yaw180": "78575fb2f1ad6dd46c76641c8ba94f25a467b2b25bd60929de4e4db76760c550",
+   "Q2F_jump_yaw360": "a25ffa91205d1277d4d79a5eb065251281502000c42ded0ae7727da638fb82c0",
+   "Q2F_left360": "d11adaae382507673038bd9dad039d53802ea8774dde04ffd9ab8a350ec17430",
+   "Q2F_right360": "a2186cb52b0e53093ffd3c8042392e011aae9fd682d2b326cfc8178a231416c1",
+   "Q2H": "278192737371274b8ef9536d0b1c640510983e807d90fb49257c8c595583a032",
+   "Q2H_back270_twist180_approx": "46ef18fb2774dc975f1498a72009099f3c5b9497dd12260e59cf1096b9febac4",
+   "Q2H_back450": "3b3a3c2029465324eeb9a3c5e5763507027adbab00fed929f35d53e9fafe44b2",
+   "Q2H_back810": "29e3fccbc1a0dba801243694d1afbffc0dc82024aad85193c3448cb265bbe097",
+   "Q2H_front270": "67d0a0c1802f1003c5deab5e7e634e22b98971c72ceb1672a8ed2c4a3f4b8abd",
+   "Q2H_front450_twist180_approx": "4abe4e6254ef04bfa22905e6d83f8330f775c944c3ad1783db001159b5126b50",
+   "Q2H_front630": "cf58df3ecac6894f3d776b0a18ffec9c391e9c9c748d4f522ce88fdd749dda94",
+   "Q2H_jump": "dec673811d0b9095571c6d270fdf579f5da84e2057d2b639fa31f7d652510803",
+   "Q2H_jump_yaw180": "595fa9f810063a10428113c1c79d2272ad8f4c691f4094498737488f79b6cc9d",
+   "Q2H_jump_yaw360": "4c93dfd7bbe964dc387df42480cfbc85d7b39ba72817423709b38f91e927783d",
+   "Q2H_left360": "4c33668e6273317b0f73489a5b9fc4e9916b952be0ffe91a7c32ebf1abd698db",
+   "Q2H_right360": "372f18a4098413ad1d43a398d7f00b813e4fa5f2e990bd8577647255e130cbcb",
+   "Q2Q_back360": "c74c75f5b0fbc116c95d5fbae461657df2d43022f12ea050766d2143a8d393e4",
+   "Q2Q_back360_twist180_approx": "39b70a4a9b72f2e16515732190a35e2a69dfcea5878f71f8c5a48357c57013f0",
+   "Q2Q_back720": "0cf4230a737133f9e320c6086a395298a8a4a0672602e09d52349bf738ed58d9",
+   "Q2Q_front360": "c5c758b3f59591cdd8b701742b530708bdef069c60d2f3e96717710700bb995e",
+   "Q2Q_front360_twist180_approx": "c4b55772d9e9d108ac92f347ce0ea87aaa8ebbbe6d1b6efabb5aa724d13bf728",
+   "Q2Q_front720": "33d7326d98b1775147a9cb9c38f4d3c1bc5f46c2d39fb43cf19cbccabc44a878",
+   "Q2Q_jump": "327260ef6a70367f1673b04c0865d92c44c8be4a4bcd0009e23554e16b60caa5",
+   "Q2Q_jump_yaw180": "b018a7e67653b6adcad38af47cd15061283f007fa6f41cad160bcc52f3e795ec",
+   "Q2Q_jump_yaw360": "7f71d33adb9b941988f035e5245c041e662c172c773b219f25a4a3d8a3ee2cb4",
+   "Q2Q_left360": "0feb6670e8f2af8d4ebea7073c98f2e776353d5e944b5ddabfbe1ede28843637",
+   "Q2Q_right360": "493a4d9a829f9fcdd9ce771937d74980fbb5108e9ac9103c346285e0b876bf9c"
+  }
+ },
+ "world": {
+  "world_map_model": "flat/as2w_scene.xml",
+  "combined_model": "flat/as2w_scene_any.xml",
+  "generators": [
+   "flat/make_world.py",
+   "flat/make_any_scene.py"
+  ],
+  "mesh_dir": "flat/meshes",
+  "mesh_count": 18,
+  "mesh_sha256": {
+   "base_link.STL": "361ed7d19f9ce5a41076da700282913f4646097bad5611aab83e7fc715a48289",
+   "FL_calf.STL": "71008347735a23bfa4417dc0f5f62fd626948efde064f9d09236ee5fde6cedc7",
+   "FL_foot.STL": "1d61dc09b8bd6f35cc77fa8a12added46e5a8798827ada1e62c47c0ccd9d5c63",
+   "FL_hip.STL": "3de163f0c75a6fa3e9c53d2b6775694497a248dc7882a6926fc9091615b43e71",
+   "FL_thigh.STL": "15496ac2b46c1898fc4bdb3e6805a17fe9e64f6a8f9a03a191fcf25b2fee6ccb",
+   "FR_calf.STL": "e2947d60e0fd6164f471399f282109078abb1541b7d1720603450f77bd5b2b7a",
+   "FR_foot.STL": "47eed0dee9eb8550760667c4a1957c7de6306e4533fb4c51c9de8ecb72e37198",
+   "FR_hip.STL": "8084544d9acc8c8b4ee3ee0671259ae57f3dbb88139a0dbc94f3dc59fb2c5bb8",
+   "FR_thigh.STL": "33a8f48f36db7673463ae7cc38471f2667dcff6287bbe993d7e05cfc298d6a8b",
+   "JT128.STL": "f3b6322bcaa018bf1909c0cf13dcac1d96cde0a9d11e0765a1870eb7cda9f3df",
+   "RL_calf.STL": "ee3ee88469c72322b3f87463620a45a1b8ea1386e84b12b12f3cb15966da83a8",
+   "RL_foot.STL": "7d174564f5b39598ce0c00c6a9928862d2188c61bef5a76ad160f8c39e713a93",
+   "RL_hip.STL": "7ef0c03ec67237e91fafd01276208cbc170050bf2ee2a3907b25c4d204478642",
+   "RL_thigh.STL": "b934ff692ce0fec03689f821ece8cf8ffefc935c87ac8eeed52c030f30a83bad",
+   "RR_calf.STL": "7efdf4496da96206f1f633c0d4f5c81c1d6f7918ca646192bb29844328f809f3",
+   "RR_foot.STL": "133ff0182f72ac6cd20c8bd19d15b8c8166eaa3e3539dc0f40c376077de95f39",
+   "RR_hip.STL": "989a2cbd34850546c783e98cf01c65b2b1d7834b9ec5a9bfa905e7408a0d078f",
+   "RR_thigh.STL": "829ec88f0a2868ec06e1238b0e015e46e25a0d258f34c148d5e8d2bac35a2ec4"
+  },
+  "map": "14x12 m unified terrain map (lab 4-step stairs 17/15/15/13 cm + platform + 3 m ramp; flights B/C; stone steps + ramp; gravel; 4 cones; sand/mud/water; obstacle strip; walls)",
+  "any_motion_pad_default": [
+   6.0,
+   -8.0
+  ],
+  "any_motion_pad_candidates": [
+   [
+    6.0,
+    -8.0
+   ],
+   [
+    4.6,
+    -7.2
+   ],
+   [
+    6.6,
+    -5.8
+   ],
+   [
+    3.6,
+    -8.8
+   ],
+   [
+    7.2,
+    -9.0
+   ],
+   [
+    -6.6,
+    -8.4
+   ]
+  ],
+  "any_motion_pad_min_distance_from_our_robot_m": 2.2,
+  "park_position": [
+   40.0,
+   0.0,
+   0.5
+  ],
+  "note": "baseline (dual-contract) keeps our Y23 mesh robot + official robot/* in one model; the unified target keeps THIS world map and uses the official robot only"
+ },
+ "fsm_baseline": {
+  "repo_commit": "fe16cae",
+  "date": "2026-12-16",
+  "model": "flat/as2w_scene_any.xml (world + our Y23 robot + official robot/*)",
+  "fsm_robot": "our Y23 mesh-collision robot (18 STL geoms, condim 3, no armature, self-collision off)",
+  "fsm_env": {
+   "timestep": 0.00125,
+   "integrator": "euler",
+   "iterations": 100,
+   "ls_iterations": 50,
+   "contact_solref": [
+    0.007,
+    1.0
+   ],
+   "ground_mu": 0.62
+  },
+  "fsm_control": {
+   "actuators": "torque motors + software PD",
+   "flat_v449": {
+    "kp_legs": 55.0,
+    "kd_legs": 2.0,
+    "wheel_kd": 1.0
+   },
+   "factory_stand_getup": {
+    "kp_legs": 200.0,
+    "kd_legs": 4.0,
+    "wheel_kd": 2.0
+   }
+  },
+  "anymotion": "official robot/* + official env/PD/PMSM, played in-world (options/solref/contact-mask switched per clip)",
+  "default_any_motion": "104/104 strict in a single FSM session; metrics within drot 0.0017 deg / ori 0.0046 deg / xy 0.3 mm of the standalone official scene",
+  "decisions": "2026-12-16 user: unify globally to the official mjlab configuration (see unification_target)"
+ },
+ "unification_target": {
+  "decision": "user 2026-12-16: 全局统一成官方 mjlab 配置",
+  "status": "PRE-MIGRATION: package + docs ready; migration NOT started (per 'pack & document before doing')",
+  "scope": [
+   "robot model = official robot/* only (primitive collision condim 6, armature 0.026/0.038, 8 excludes, self-collision on, base+JT128, default_q [0,0.9,-1.8,0])",
+   "environment = official options (timestep 0.005, implicitfast, iterations 10, ls_iterations 20, tolerance 1e-8, cone pyramidal, solver newton)",
+   "contacts = official terrain solref 0.02 + robot 0.01 -> effective 0.015; friction 1.0; condim 6",
+   "control = official affine PD actuators with official fixed gains (no per-skill kp/kd blending) + PMSM envelope clip every 5 ms substep",
+   "world = KEEP our unified 14x12 m world map (not replaced by the official infinite plane)",
+   "AnyMotion = same robot / env / world; only reset-to-reference-frame and pad placement per clip; no option/contact switching",
+   "FSM skills (FACTORY_STAND, FLATWALK v449 family, GETUP, BACKFLIP, SIDEFLIP, SPIN, TRICKS, STUNT 11, stair assist/guards) all run on the official robot + official env + official gains",
+   "legacy: flat/as2w_scene.xml (world + our Y23 robot) and the dual-contract code stay available as rollback (`--model flat/as2w_scene.xml`, baseline commit fe16cae)"
+  ],
+  "requires": [
+   "per AGENTS §1.2: runtime flags (robot model, kp/kd, env) changing = new policy version -> new policy_id + full re-eval / retraining for v449 family and GETUP; old eval results cannot be reused",
+   "re-tune / re-validate hand-tuned assets: BACKFLIP/SIDEFLIP tapes + landing holds, SPIN, TRICKS, STUNT 11",
+   "re-validate stair assist / entry gates / guard thresholds / stand-blend timings (measured drift under mjlab env alone: stair lateral 0.53 m, backflip landing 0.57 m, sideflip phase changed)",
+   "full regression: test_flip_chain, test_stair_assist, verify_v441/v398, entry matrices, AnyMotion 104/104 in-world, pad/PTY E2E, P3 GUI; baseline tag + rollback"
+  ],
+  "plan_doc": "docs/global-unify-mjlab-plan-20261216.md"
+ },
+ "assets_sha256": {
+  "assets/anymotion/scene.xml": "930693b73b717ea83eed0e8d25ae4e6748971913ca6c5fcf7c11dc7b1680c771",
+  "assets/anymotion/scene_323.xml": "42e2d03745ba6b50e9577501da45f16d19ccb446769f37db08e31d666f296b42",
+  "assets/anymotion/policy_spec.json": "2f0af8bdb92d1cbb39c7e96f7f0a9db820f381865cd3027b940f85526686a4f2",
+  "assets/anymotion/clips.json": "340e95af9851215f90f3903ec5aec418a9aae549bfd5953bfd0737f42b7fac71",
+  "flat/as2w_scene.xml": "91bd4d59df8901e8d50b77bba09fdbe17af1bdbd6a9774622f50c7b7ac7044be",
+  "flat/as2w_scene_any.xml": "fb79579d26f6f79fd72eaf00ef4f65964839501da483108445bc6425b3eb2d4b",
+  "tools/anymotion_core.py": "bfa01bacb8a0cc0c3ce026a59e0c50124121b31834603f15edf022ccf30ac3a7"
+ }
+}
