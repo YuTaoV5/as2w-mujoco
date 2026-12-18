@@ -1,0 +1,8 @@
+{
+  "policy.onnx": "6dd593acf9028d9e390d266f5d801d7cc5ccddc3a5dd65d886efa930fe4390a5",
+  "Q2Q_jump.bin": "327260ef6a70367f1673b04c0865d92c44c8be4a4bcd0009e23554e16b60caa5",
+  "scene.mjb.xz": "a4da636a45b039e33ae7460b5e9dc76758df70f5be00945b3888311dfb69104c",
+  "cpu_eval.json": "aac245561c4dd2bad478529b757eaf0c4a30bf659523edc40ababc6f82500015",
+  "policy_spec.json": "4bbcbacfb4ff6096cad34585142fa31254aa62dcd9f2e2090163481d8e6777ce",
+  "scene.mjb": "f82d70ef81c9b12700b9cda1a09cfd2ae823762c9f378abc154dede8f43c90d2"
+}

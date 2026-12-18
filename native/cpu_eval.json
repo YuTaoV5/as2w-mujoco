@@ -1,0 +1,35 @@
+{
+  "clips": {
+    "Q2Q_jump": {
+      "family": "jump",
+      "ref_turn": 0.00013548547228375463,
+      "drot": 0.3212635438323945,
+      "ori_max": 0.9119730753433083,
+      "ori_end": 0.3219675267069417,
+      "z_max": 0.008271363613272908,
+      "xy_end": 0.002917056024431954,
+      "q_mean": 1.1899154550361792,
+      "max_dz_m": 0.08736565663669044,
+      "max_xy_m": 0.35,
+      "full": true,
+      "task_success": true,
+      "pmsm": {
+        "max_tau_ratio": 0.5792,
+        "p99_tau_ratio": 0.3597,
+        "max_pmsm_env": 0.6173,
+        "p99_pmsm_env": 0.3104,
+        "pct_env_over_1": 0.0
+      },
+      "self_collision": {
+        "max_self_pen_mm": 0.0,
+        "n_frames_checked": 130,
+        "n_frames_over_5mm": 0,
+        "n_frames_over_10mm": 0,
+        "worst_pair": ""
+      },
+      "failed_at": -1,
+      "gpu_success_strict": null,
+      "gpu_drot_deg": null
+    }
+  }
+}

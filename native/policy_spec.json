@@ -1,0 +1,295 @@
+{
+  "robot": "as2w",
+  "timing": {
+    "physics_dt": 0.005,
+    "decimation": 4,
+    "control_dt": 0.02,
+    "reference_fps": 50.0
+  },
+  "joints": {
+    "names": [
+      "FL_hip_joint",
+      "FL_thigh_joint",
+      "FL_calf_joint",
+      "FL_foot_joint",
+      "FR_hip_joint",
+      "FR_thigh_joint",
+      "FR_calf_joint",
+      "FR_foot_joint",
+      "RL_hip_joint",
+      "RL_thigh_joint",
+      "RL_calf_joint",
+      "RL_foot_joint",
+      "RR_hip_joint",
+      "RR_thigh_joint",
+      "RR_calf_joint",
+      "RR_foot_joint"
+    ],
+    "qpos_adr": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "dof_adr": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "actuator": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "root_qpos_adr": 0,
+    "root_dof_adr": 0,
+    "velocity_joints": [
+      "FL_foot_joint",
+      "FR_foot_joint",
+      "RL_foot_joint",
+      "RR_foot_joint"
+    ],
+    "tracked_bodies": [
+      "base_link",
+      "FL_hip",
+      "FL_thigh",
+      "FL_calf",
+      "FL_foot",
+      "FR_hip",
+      "FR_thigh",
+      "FR_calf",
+      "FR_foot",
+      "RL_hip",
+      "RL_thigh",
+      "RL_calf",
+      "RL_foot",
+      "RR_hip",
+      "RR_thigh",
+      "RR_calf",
+      "RR_foot"
+    ]
+  },
+  "action": {
+    "default_q": [
+      0.0,
+      0.9,
+      -1.8,
+      0.0,
+      0.0,
+      0.9,
+      -1.8,
+      0.0,
+      0.0,
+      0.9,
+      -1.8,
+      0.0,
+      0.0,
+      0.9,
+      -1.8,
+      0.0
+    ],
+    "action_scale": [
+      0.1461363225610641,
+      0.1461363225610641,
+      0.1499820152600395,
+      11.641443538998836,
+      0.1461363225610641,
+      0.1461363225610641,
+      0.1499820152600395,
+      11.641443538998836,
+      0.1461363225610641,
+      0.1461363225610641,
+      0.1499820152600395,
+      11.641443538998836,
+      0.1461363225610641,
+      0.1461363225610641,
+      0.1499820152600395,
+      11.641443538998836
+    ],
+    "velocity_limit": [
+      null,
+      null,
+      null,
+      98.47,
+      null,
+      null,
+      null,
+      98.47,
+      null,
+      null,
+      null,
+      98.47,
+      null,
+      null,
+      null,
+      98.47
+    ],
+    "joint_velocity_limit": [
+      25.0,
+      25.0,
+      16.67,
+      98.47,
+      25.0,
+      25.0,
+      16.67,
+      98.47,
+      25.0,
+      25.0,
+      16.67,
+      98.47,
+      25.0,
+      25.0,
+      16.67,
+      98.47
+    ],
+    "kp": [
+      102.64388577132932,
+      102.64388577132932,
+      150.01798689655823,
+      0.0,
+      102.64388577132932,
+      102.64388577132932,
+      150.01798689655823,
+      0.0,
+      102.64388577132932,
+      102.64388577132932,
+      150.01798689655823,
+      0.0,
+      102.64388577132932,
+      102.64388577132932,
+      150.01798689655823,
+      0.0
+    ],
+    "kd": [
+      6.534512719466769,
+      6.534512719466769,
+      9.55044166691297,
+      0.5,
+      6.534512719466769,
+      6.534512719466769,
+      9.55044166691297,
+      0.5,
+      6.534512719466769,
+      6.534512719466769,
+      9.55044166691297,
+      0.5,
+      6.534512719466769,
+      6.534512719466769,
+      9.55044166691297,
+      0.5
+    ],
+    "effort_limit": [
+      60.0,
+      60.0,
+      90.0,
+      15.0,
+      60.0,
+      60.0,
+      90.0,
+      15.0,
+      60.0,
+      60.0,
+      90.0,
+      15.0,
+      60.0,
+      60.0,
+      90.0,
+      15.0
+    ],
+    "pmsm_clip": true,
+    "motor_knee": 0.7
+  },
+  "history": {
+    "length": 10
+  },
+  "goal": {
+    "dim": 470,
+    "frames": 10
+  },
+  "reference": {
+    "files": "assets/<clip>.bin",
+    "dtype": "float32 little-endian",
+    "row_per_frame": true,
+    "columns": [
+      {
+        "name": "goal",
+        "size": 470
+      },
+      {
+        "name": "ref_root_pos",
+        "size": 3
+      },
+      {
+        "name": "ref_root_quat_wxyz",
+        "size": 4
+      },
+      {
+        "name": "ref_root_v_world",
+        "size": 3
+      },
+      {
+        "name": "ref_root_w_world",
+        "size": 3
+      },
+      {
+        "name": "ref_q",
+        "size": 16
+      },
+      {
+        "name": "ref_qd",
+        "size": 16
+      }
+    ],
+    "row_size": 515,
+    "clips": {
+      "Q2Q_jump": {
+        "frames": 130,
+        "family": "jump"
+      }
+    }
+  },
+  "termination": {
+    "height_m": 0.095,
+    "tilt": 0.8,
+    "ori_rad": 0.6
+  },
+  "init_height_m": 0.3495
+}
